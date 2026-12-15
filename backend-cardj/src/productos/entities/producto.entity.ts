@@ -21,7 +21,7 @@ export class Producto {
   descripcion: string | null;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
-  tela: string;
+  tela: string | null;
 
   @Column({ length: 80 })
   categoria: string;
@@ -31,6 +31,15 @@ export class Producto {
 
   @Column({ default: 0 })
   stock: number;
+
+  @Column({ type: 'boolean', default: false })
+  esNovedad: boolean;
+
+  @Column({ type: 'simple-json', nullable: true })
+  tallas: string[] | null;
+
+  @Column({ type: 'simple-json', nullable: true })
+  colores: string[] | null;
 
   @Column({ type: 'longtext', nullable: true })
   imagenUrl: string | null;

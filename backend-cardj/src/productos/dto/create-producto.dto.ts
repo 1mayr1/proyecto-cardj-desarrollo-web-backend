@@ -59,7 +59,7 @@ export class CreateProductoDto {
 
   @ApiPropertyOptional({ example: ['Toasted Caramel', 'Spiced Wine'] })
   @IsOptional()
-  colores?: string[] | string;
+  colores?: string[];
 
   @ApiPropertyOptional({ example: 'https://ejemplo.com/prenda.jpg' })
   @IsOptional()
