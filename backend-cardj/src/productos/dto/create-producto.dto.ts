@@ -7,29 +7,30 @@ import {
   IsInt,
   MaxLength,
   IsBoolean,
+  IsArray,
 } from 'class-validator';
 import { Type } from 'class-transformer';
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 
 export class CreateProductoDto {
-  @ApiProperty({ example: 'Chaqueta de mezclilla clásica' })
+  @ApiProperty({ example: 'Pantalones' })
   @IsString()
   @IsNotEmpty({ message: 'El nombre del producto es obligatorio' })
   @MaxLength(150)
   nombre: string;
 
-  @ApiPropertyOptional({ example: 'Confección a medida en tela denim de alta resistencia' })
+  @ApiPropertyOptional({ example: 'Pantalón deportivo con cintura marcada y pretina' })
   @IsOptional()
   @IsString()
   descripcion?: string;
 
-  @ApiProperty({ example: 'Chaquetas' })
+  @ApiProperty({ example: 'Hombres' })
   @IsString()
   @IsNotEmpty({ message: 'La categoría es obligatoria' })
   @MaxLength(80)
   categoria: string;
 
-  @ApiProperty({ example: 185.5 })
+  @ApiProperty({ example: 120 })
   @Type(() => Number)
   @IsNumber({ maxDecimalPlaces: 2 }, { message: 'El precio debe ser un número válido' })
   @Min(0, { message: 'El precio no puede ser negativo' })
@@ -41,7 +42,31 @@ export class CreateProductoDto {
   @Min(0, { message: 'El stock no puede ser negativo' })
   stock: number;
 
-  @ApiPropertyOptional({ example: 'https://ejemplo.com/chaqueta.jpg' })
+  @ApiPropertyOptional({ example: 'Algodón orgánico con caída fluida' })
+  @IsOptional()
+  @IsString()
+  tela?: string;
+
+  @ApiPropertyOptional({ example: false, default: false })
+  @IsOptional()
+  @IsBoolean()
+  esNovedad?: boolean;
+
+  @ApiPropertyOptional({ example: ['S', 'M', 'L', 'XL'] })
+  @IsOptional()
+  @IsArray()
+  tallas?: string[];
+
+  @ApiPropertyOptional({ example: ['Toasted Caramel', 'Spiced Wine'] })
+  @IsOptional()
+  colores?: string[] | string;
+
+  @ApiPropertyOptional({ example: 'https://ejemplo.com/prenda.jpg' })
+  @IsOptional()
+  @IsString()
+  imagen?: string;
+
+  @ApiPropertyOptional({ example: 'https://ejemplo.com/prenda.jpg' })
   @IsOptional()
   @IsString()
   imagenUrl?: string;
