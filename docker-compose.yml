@@ -1,0 +1,53 @@
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: cardj-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password_2026
+      MYSQL_DATABASE: cardj_db
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend-cardj
+      dockerfile: Dockerfile
+    container_name: cardj-backend
+    restart: always
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+    environment:
+      PORT: 3000
+      DB_HOST: mysql-db
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: root_password_2026
+      DB_DATABASE: cardj_db
+      JWT_SECRET: cardj_clave_secreta_2026
+    ports:
+      - "3000:3000"
+
+  frontend:
+    build:
+      context: ./frontend-catalogo
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: http://localhost:3000
+    container_name: cardj-frontend
+    restart: always
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  mysql_data:

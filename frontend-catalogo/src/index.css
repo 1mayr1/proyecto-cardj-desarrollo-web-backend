@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-golden-batter: #E8D1A7;
+  --color-olive-harvest: #9D9167;
+  --color-toasted-caramel: #84592B;
+  --color-spiced-wine: #743014;
+  --color-cowhide-cocoa: #442D1C;
+  --color-cream-canvas: #FAF5EC; 
+}
+
+body {
+  background-color: var(--color-cream-canvas);
+  color: var(--color-cowhide-cocoa);
+  font-family: system-ui, -apple-system, sans-serif;
+}
