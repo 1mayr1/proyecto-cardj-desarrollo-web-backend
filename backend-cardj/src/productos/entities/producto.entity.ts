@@ -20,6 +20,9 @@ export class Producto {
   @Column({ type: 'text', nullable: true })
   descripcion: string | null;
 
+  @Column({ type: 'varchar', length: 255, nullable: true })
+  tela: string;
+
   @Column({ length: 80 })
   categoria: string;
 
