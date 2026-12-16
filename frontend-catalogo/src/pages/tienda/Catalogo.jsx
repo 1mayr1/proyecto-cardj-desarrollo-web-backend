@@ -55,9 +55,7 @@ export default function Catalogo() {
         ) {
             return false;
         }
-        const tallasProd = Array.isArray(prod.tallas) && prod.tallas.length > 0
-            ? prod.tallas
-            : ['S', 'M', 'L', 'XL'];
+        const tallasProd = Array.isArray(prod.tallas) ? prod.tallas : [];
         if (tallaActiva !== 'Todas' && !tallasProd.includes(tallaActiva)) {
             return false;
         }
@@ -193,10 +191,7 @@ export default function Catalogo() {
             ) : (
                 <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
                     {productosFiltrados.map((prenda) => {
-                        const tallasDisponibles =
-                            Array.isArray(prenda.tallas) && prenda.tallas.length > 0
-                                ? prenda.tallas
-                                : ['S', 'M', 'L', 'XL'];
+                        const tallasDisponibles = Array.isArray(prenda.tallas) ? prenda.tallas : [];
                         return (
                             <article
                                 key={prenda.id}

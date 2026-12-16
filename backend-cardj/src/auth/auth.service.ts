@@ -38,7 +38,6 @@ export class AuthService {
       throw new ForbiddenException('La cuenta se encuentra desactivada');
     }
 
-    // Verificar si está bloqueado temporalmente
     if (usuario.bloqueadoHasta && new Date() < new Date(usuario.bloqueadoHasta)) {
       const minutosRestantes = Math.ceil(
         (new Date(usuario.bloqueadoHasta).getTime() - Date.now()) / 60000,
@@ -48,7 +47,6 @@ export class AuthService {
       );
     }
 
-    // Si ya pasó el tiempo de bloqueo pero tenía intentos previos, limpiamos antes de evaluar
     if (usuario.bloqueadoHasta && new Date() >= new Date(usuario.bloqueadoHasta)) {
       await this.usuariosService.resetearSeguridadLogin(usuario);
     }
@@ -73,10 +71,8 @@ export class AuthService {
       );
     }
 
-    // Login exitoso: resetear contadores de seguridad
     await this.usuariosService.resetearSeguridadLogin(usuario);
 
-    // Registrar evento INGRESO en logs_acceso
     await this.logsAccesoService.registrarEvento({
       evento: EventoAcceso.INGRESO,
       emailUsuario: usuario.email,
