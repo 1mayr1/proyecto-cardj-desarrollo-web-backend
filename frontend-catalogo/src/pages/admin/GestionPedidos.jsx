@@ -2,13 +2,17 @@ import { useState, useEffect } from 'react';
 import { useStore } from '../../context/StoreContext';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import ModalVistaPreviaPDF from '../../components/ModalVistaPreviaPDF';
 import {
+
     Search,
     FileText,
     Package,
     MapPin,
     Phone,
     Mail,
+    X,
+    Download,
 } from 'lucide-react';
 
 const ESTADOS_BACKEND = ['PENDIENTE', 'CONFIRMADO', 'ENVIADO', 'ENTREGADO', 'CANCELADO'];
@@ -57,6 +61,7 @@ export default function GestionPedidos() {
     const [busqueda, setBusqueda] = useState('');
     const [filtroEstado, setFiltroEstado] = useState('TODOS');
     const [errorEstado, setErrorEstado] = useState('');
+    const [pdfUrl, setPdfUrl] = useState(null);
 
     useEffect(() => {
         refrescarPedidos();
@@ -141,7 +146,8 @@ export default function GestionPedidos() {
         doc.setTextColor(157, 145, 103);
         doc.text('CARDJ — Sistema de Gestión Comercial y Taller Artesanal', 14, doc.internal.pageSize.height - 10);
 
-        doc.save(`Reporte_Ventas_CARDJ_${new Date().toISOString().slice(0, 10)}.pdf`);
+        const url = doc.output('bloburl');
+        setPdfUrl(url);
     };
 
     const pedidosFiltrados = pedidosNormalizados.filter((ped) => {
@@ -176,7 +182,7 @@ export default function GestionPedidos() {
                     className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#743014] hover:bg-[#442D1C] text-[#FAF5EC] text-xs font-semibold uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
                 >
                     <FileText className="w-4 h-4" />
-                    <span>Descargar Reporte PDF</span>
+                    <span>Ver Reporte PDF</span>
                 </button>
             </div>
 
@@ -326,6 +332,45 @@ export default function GestionPedidos() {
                     ))}
                 </div>
             )}
+            {pdfUrl && (
+                <div className="fixed inset-0 z-50 bg-[#442D1C]/60 backdrop-blur-xs flex items-center justify-center p-4">
+                    <div className="bg-[#FAF5EC] border border-[#E8D1A7] rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+                        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E8D1A7] bg-white/80">
+                            <h3 className="font-serif text-lg font-bold text-[#442D1C]">
+                                Reporte de Ventas y Órdenes CARDJ
+                            </h3>
+                            <div className="flex items-center gap-2">
+                                <a
+                                    href={pdfUrl}
+                                    download={`Reporte_Ventas_CARDJ_${new Date().toISOString().slice(0, 10)}.pdf`}
+                                    className="px-3.5 py-2 rounded-xl bg-[#743014] hover:bg-[#442D1C] text-[#FAF5EC] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                                >
+                                    <Download className="w-4 h-4" />
+                                    <span>Descargar</span>
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        URL.revokeObjectURL(pdfUrl);
+                                        setPdfUrl(null);
+                                    }}
+                                    className="p-2 rounded-xl border border-[#E8D1A7] text-[#442D1C] hover:bg-[#E8D1A7]/40 transition-colors cursor-pointer"
+                                    title="Cerrar vista previa"
+                                >
+                                    <X className="w-4 h-4" />
+                                </button>
+                            </div>
+                        </div>
+                        <iframe
+                            src={pdfUrl}
+                            title="Vista previa PDF"
+                            className="w-full flex-1 bg-white"
+                        />
+                    </div>
+                </div>
+            )}
         </div>
+
     );
+
 }
