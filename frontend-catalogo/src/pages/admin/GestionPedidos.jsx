@@ -2,7 +2,6 @@ import { useState, useEffect } from 'react';
 import { useStore } from '../../context/StoreContext';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
-import ModalVistaPreviaPDF from '../../components/ModalVistaPreviaPDF';
 import {
 
     Search,
@@ -372,5 +371,6 @@ export default function GestionPedidos() {
         </div>
 
     );
+
 
 }

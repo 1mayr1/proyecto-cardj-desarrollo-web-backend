@@ -9,6 +9,8 @@ import {
     LogOut,
     Monitor,
     Calendar,
+    X,
+    Download,
 } from 'lucide-react';
 
 function normalizarLog(log) {
@@ -31,6 +33,7 @@ export default function LogsAcceso() {
     const [cargando, setCargando] = useState(true);
     const [busqueda, setBusqueda] = useState('');
     const [filtroTipo, setFiltroTipo] = useState('TODOS');
+    const [pdfUrl, setPdfUrl] = useState(null);
 
     useEffect(() => {
         let activo = true;
@@ -111,7 +114,8 @@ export default function LogsAcceso() {
         doc.setTextColor(157, 145, 103);
         doc.text('CARDJ — Módulo de Seguridad y Logs de Acceso', 14, doc.internal.pageSize.height - 10);
 
-        doc.save(`Auditoria_Logs_CARDJ_${new Date().toISOString().slice(0, 10)}.pdf`);
+        const url = doc.output('bloburl');
+        setPdfUrl(url);
     };
 
     const logsFiltrados = logsAcceso.filter((log) => {
@@ -146,7 +150,7 @@ export default function LogsAcceso() {
                     className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#743014] hover:bg-[#442D1C] text-[#FAF5EC] text-xs font-semibold uppercase tracking-wider shadow-sm transition-colors cursor-pointer"
                 >
                     <FileText className="w-4 h-4" />
-                    <span>Exportar Auditoría PDF</span>
+                    <span>Ver Auditoría PDF</span>
                 </button>
             </div>
 
@@ -256,6 +260,44 @@ export default function LogsAcceso() {
                     </table>
                 </div>
             </div>
+            {pdfUrl && (
+                <div className="fixed inset-0 z-50 bg-[#442D1C]/60 backdrop-blur-xs flex items-center justify-center p-4">
+                    <div className="bg-[#FAF5EC] border border-[#E8D1A7] rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+                        <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#E8D1A7] bg-white/80">
+                            <h3 className="font-serif text-lg font-bold text-[#442D1C]">
+                                Auditoría de Seguridad y Logs CARDJ
+                            </h3>
+                            <div className="flex items-center gap-2">
+                                <a
+                                    href={pdfUrl}
+                                    download={`Auditoria_Logs_CARDJ_${new Date().toISOString().slice(0, 10)}.pdf`}
+                                    className="px-3.5 py-2 rounded-xl bg-[#743014] hover:bg-[#442D1C] text-[#FAF5EC] text-xs font-semibold flex items-center gap-1.5 transition-colors"
+                                >
+                                    <Download className="w-4 h-4" />
+                                    <span>Descargar</span>
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        URL.revokeObjectURL(pdfUrl);
+                                        setPdfUrl(null);
+                                    }}
+                                    className="p-2 rounded-xl border border-[#E8D1A7] text-[#442D1C] hover:bg-[#E8D1A7]/40 transition-colors cursor-pointer"
+                                    title="Cerrar vista previa"
+                                >
+                                    <X className="w-4 h-4" />
+                                </button>
+                            </div>
+                        </div>
+                        <iframe
+                            src={pdfUrl}
+                            title="Vista previa PDF Auditoría"
+                            className="w-full flex-1 bg-white"
+                        />
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
+    
