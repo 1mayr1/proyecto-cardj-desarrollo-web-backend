@@ -14,7 +14,7 @@ import { EventoAcceso } from '../logs-acceso/entities/log-acceso.entity.js';
 import { LoginDto } from './dto/login.dto.js';
 import { ForgotPasswordDto } from './dto/forgot-password.dto.js';
 import { ResetPasswordDto } from './dto/reset-password.dto.js';
-import * as nodemailer from 'nodemailer';
+import { Resend } from 'resend';
 
 @Injectable()
 export class AuthService {
@@ -124,7 +124,7 @@ export class AuthService {
     };
   }
 
-  // 2. Reemplaza únicamente tu método forgotPassword por este:
+  // 2. Dentro de forgotPassword:
   async forgotPassword(forgotPasswordDto: ForgotPasswordDto) {
     const emailNormalizado = forgotPasswordDto.email.trim().toLowerCase();
     const usuario = await this.usuariosService.findByEmailConPassword(emailNormalizado);
@@ -136,18 +136,10 @@ export class AuthService {
     const codigo = Math.floor(100000 + Math.random() * 900000).toString();
     await this.usuariosService.guardarCodigoRecuperacion(usuario, codigo, 15);
 
-    // Configurar el transportador de Gmail
-    const transporter = nodemailer.createTransport({
-      service: 'gmail',
-      auth: {
-        user: process.env.MAIL_USER,
-        pass: process.env.MAIL_PASS,
-      },
-    });
+    const resend = new Resend(process.env.RESEND_API_KEY);
 
-    // Enviar el correo real
-    await transporter.sendMail({
-      from: `"CARDJ Taller & Diseño" <${process.env.MAIL_USER}>`,
+    await resend.emails.send({
+      from: 'CARDJ Taller & Diseño <onboarding@resend.dev>',
       to: emailNormalizado,
       subject: 'Código de recuperación de contraseña - CARDJ',
       html: `
