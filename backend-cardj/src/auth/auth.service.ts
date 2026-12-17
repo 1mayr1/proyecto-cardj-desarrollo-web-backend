@@ -14,6 +14,7 @@ import { EventoAcceso } from '../logs-acceso/entities/log-acceso.entity.js';
 import { LoginDto } from './dto/login.dto.js';
 import { ForgotPasswordDto } from './dto/forgot-password.dto.js';
 import { ResetPasswordDto } from './dto/reset-password.dto.js';
+import * as nodemailer from 'nodemailer';
 
 @Injectable()
 export class AuthService {
@@ -123,6 +124,7 @@ export class AuthService {
     };
   }
 
+  // 2. Reemplaza únicamente tu método forgotPassword por este:
   async forgotPassword(forgotPasswordDto: ForgotPasswordDto) {
     const emailNormalizado = forgotPasswordDto.email.trim().toLowerCase();
     const usuario = await this.usuariosService.findByEmailConPassword(emailNormalizado);
@@ -134,9 +136,34 @@ export class AuthService {
     const codigo = Math.floor(100000 + Math.random() * 900000).toString();
     await this.usuariosService.guardarCodigoRecuperacion(usuario, codigo, 15);
 
+    // Configurar el transportador de Gmail
+    const transporter = nodemailer.createTransport({
+      service: 'gmail',
+      auth: {
+        user: process.env.MAIL_USER,
+        pass: process.env.MAIL_PASS,
+      },
+    });
+
+    // Enviar el correo real
+    await transporter.sendMail({
+      from: `"CARDJ Taller & Diseño" <${process.env.MAIL_USER}>`,
+      to: emailNormalizado,
+      subject: 'Código de recuperación de contraseña - CARDJ',
+      html: `
+        <div style="font-family: Arial, sans-serif; color: #442D1C; padding: 20px;">
+          <h2>Recuperación de contraseña</h2>
+          <p>Hola ${usuario.nombre || ''}, solicitaste restablecer tu contraseña en CARDJ.</p>
+          <p>Tu código de verificación es:</p>
+          <h1 style="letter-spacing: 6px; color: #743014;">${codigo}</h1>
+          <p>Este código es válido por <strong>15 minutos</strong>.</p>
+          <p style="font-size: 12px; color: #84592B;">Si no solicitaste este cambio, puedes ignorar este correo.</p>
+        </div>
+      `,
+    });
+
     return {
-      message: 'Se ha generado un código de recuperación válido por 15 minutos',
-      codigoRecuperacion: codigo, // Visible en desarrollo para pruebas
+      message: 'Hemos enviado un código de recuperación a tu correo electrónico. Válido por 15 minutos.',
     };
   }
 
