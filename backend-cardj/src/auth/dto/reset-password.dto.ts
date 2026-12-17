@@ -2,7 +2,7 @@ import { IsEmail, IsString, MinLength, MaxLength, IsNotEmpty } from 'class-valid
 import { ApiProperty } from '@nestjs/swagger';
 
 export class ResetPasswordDto {
-  @ApiProperty({ example: 'rosleny@cardj.bo' })
+  @ApiProperty({ example: 'usuario@cardj.com' })
   @IsEmail({}, { message: 'Debe ingresar un correo electrónico válido' })
   email: string;
 

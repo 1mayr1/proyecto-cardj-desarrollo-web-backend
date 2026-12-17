@@ -93,7 +93,6 @@ export default function Dashboard() {
         normalizarPedidoDashboard
     );
 
-    // CÁLCULO DE INDICADORES (KPIs)
     const ingresosTotales = pedidosNormalizados.reduce(
         (acum, ped) => acum + ped.total,
         0
@@ -131,7 +130,6 @@ export default function Dashboard() {
         };
     });
 
-    // DATOS PARA GRÁFICO CIRCULAR (Estado de Pedidos)
     const estadosPosibles = [
         { claves: ['PENDIENTE', 'Pendiente'], label: 'Pendiente', color: '#E8D1A7' },
         { claves: ['CONFIRMADO', 'En Confección'], label: 'En Confección', color: '#84592B' },
@@ -150,7 +148,7 @@ export default function Dashboard() {
     const prendasStockBajo = productos.filter(
         (p) => p.activo && Number(p.stock ?? 0) <= 10
     );
-
+    
     const pedidosRecientes = pedidosNormalizados.slice(0, 4);
 
     return (

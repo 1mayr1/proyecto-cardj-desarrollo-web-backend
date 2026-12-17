@@ -11,13 +11,13 @@ import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { RolUsuario } from '../entities/usuario.entity.js';
 
 export class CreateUsuarioDto {
-  @ApiProperty({ example: 'Ros Martinez' })
+  @ApiProperty({ example: 'Maria Martinez' })
   @IsString()
   @IsNotEmpty({ message: 'El nombre es obligatorio' })
   @MaxLength(120)
   nombre: string;
 
-  @ApiProperty({ example: 'ros@cardj.bo' })
+  @ApiProperty({ example: 'usuario@cardj.com' })
   @IsEmail({}, { message: 'Debe ser un correo electrónico válido' })
   @MaxLength(150)
   email: string;
@@ -25,7 +25,7 @@ export class CreateUsuarioDto {
   @ApiPropertyOptional({ example: '70000000' })
   @IsOptional()
   @IsString()
-  @MaxLength(30, { message: 'El teléfono no puede superar los 30 caracteres' })
+  @MaxLength(8, { message: 'El teléfono no puede superar los 8 caracteres' })
   telefono?: string;
 
   @ApiProperty({ example: 'clave#2026', minLength: 6 })

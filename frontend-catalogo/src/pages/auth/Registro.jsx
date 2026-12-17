@@ -218,7 +218,7 @@ export default function Registro() {
                                 value={telefono}
                                 onChange={(e) => setTelefono(e.target.value)}
                                 disabled={cargando}
-                                placeholder="Ej. 71234567"
+                                placeholder="Ej. 70000000"
                                 className="w-full pl-10 pr-4 py-2.5 bg-[#FAF5EC]/70 border border-[#E8D1A7] rounded-xl text-sm text-[#442D1C] placeholder-[#9D9167] focus:outline-none focus:border-[#84592B] disabled:opacity-50"
                             />
                         </div>
